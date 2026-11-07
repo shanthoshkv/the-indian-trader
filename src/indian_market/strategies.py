@@ -91,6 +91,110 @@ def post_result(pack: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def opening_gap(pack: dict[str, Any]) -> dict[str, Any]:
+    fields = _gap_fields(pack)
+    if fields is None:
+        return _stop(pack, "opening_gap", "Previous close, open, last, and a minimum gap percent are required.")
+    prev, opened, last, minimum, gap = fields
+    if abs(gap) < minimum:
+        return _stop(pack, "opening_gap", "The open is inside the minimum gap.")
+    context = {"prev_close": prev, "close": last}
+    if gap > 0 and last > opened:
+        return _finish(_prices(pack, "opening_gap", "intraday_cash", "long", last, opened, None), context)
+    if gap < 0 and last < opened:
+        return _finish(_prices(pack, "opening_gap", "intraday_cash", "short", last, opened, None), context)
+    return _stop(pack, "opening_gap", "Last is not beyond the open in the gap direction.")
+
+
+def gap_fill(pack: dict[str, Any]) -> dict[str, Any]:
+    fields = _gap_fields(pack)
+    if fields is None:
+        return _stop(pack, "gap_fill", "Previous close, open, last, and a minimum gap percent are required.")
+    prev, opened, last, minimum, gap = fields
+    if abs(gap) < minimum:
+        return _stop(pack, "gap_fill", "The open is inside the minimum gap.")
+    context = {"prev_close": prev, "close": last}
+    if gap > 0 and last <= prev:
+        return _finish(_prices(pack, "gap_fill", "intraday_cash", "short", last, opened, None), context)
+    if gap < 0 and last >= prev:
+        return _finish(_prices(pack, "gap_fill", "intraday_cash", "long", last, opened, None), context)
+    return _stop(pack, "gap_fill", "The gap is not filled.")
+
+
+def narrow_range(pack: dict[str, Any]) -> dict[str, Any]:
+    bars, lookback, last = pack.get("bars"), pack.get("lookback"), pack.get("last")
+    if not isinstance(bars, list) or isinstance(lookback, bool) or not isinstance(lookback, int) or lookback < 2 or last is None:
+        return _stop(pack, "narrow_range", "Bars, last, and a lookback of at least 2 are required. The lookback is not assumed.")
+    window = bars[-lookback:]
+    if len(window) < lookback:
+        return _stop(pack, "narrow_range", "The lookback is longer than the bars in the pack.")
+    ranges: list[float] = []
+    for bar in window:
+        if not isinstance(bar, dict):
+            return _stop(pack, "narrow_range", "Each bar needs a high and a low.")
+        high, low = bar.get("high"), bar.get("low")
+        if high is None or low is None or high < low:
+            return _stop(pack, "narrow_range", "Each bar needs a high and a low, with the high at or above the low.")
+        ranges.append(high - low)
+    if ranges[-1] != min(ranges) or ranges.count(ranges[-1]) != 1:
+        return _stop(pack, "narrow_range", "The latest bar is not the unique narrowest range.")
+    high, low = window[-1]["high"], window[-1]["low"]
+    context = {"close": last}
+    if last > high:
+        return _finish(_prices(pack, "narrow_range", "intraday_cash", "long", last, low, None), context)
+    if last < low:
+        return _finish(_prices(pack, "narrow_range", "intraday_cash", "short", last, high, None), context)
+    return _stop(pack, "narrow_range", "Last is inside the narrow bar.")
+
+
+def failed_break(pack: dict[str, Any]) -> dict[str, Any]:
+    prev_high, prev_low = pack.get("prev_high"), pack.get("prev_low")
+    session_high, session_low = pack.get("session_high"), pack.get("session_low")
+    last = pack.get("last")
+    if None in (prev_high, prev_low, session_high, session_low, last):
+        return _stop(pack, "failed_break", "Previous high and low, session high and low, and last are required.")
+    up = session_high > prev_high and last < prev_high
+    down = session_low < prev_low and last > prev_low
+    context = {"prev_high": prev_high, "prev_low": prev_low}
+    if up and down:
+        return _stop(pack, "failed_break", "Both sides failed. The card stays invalid.")
+    if up:
+        return _finish(_prices(pack, "failed_break", "intraday_cash", "short", last, session_high, None), context)
+    if down:
+        return _finish(_prices(pack, "failed_break", "intraday_cash", "long", last, session_low, None), context)
+    return _stop(pack, "failed_break", "Price is still outside the previous day, or it never left it.")
+
+
+def price_momentum(pack: dict[str, Any]) -> dict[str, Any]:
+    closes, lookback, skip, minimum = pack.get("closes"), pack.get("lookback"), pack.get("skip"), pack.get("min_return_pct")
+    if (
+        not isinstance(closes, list)
+        or isinstance(lookback, bool)
+        or not isinstance(lookback, int)
+        or lookback < 1
+        or isinstance(skip, bool)
+        or not isinstance(skip, int)
+        or skip < 0
+        or minimum is None
+    ):
+        return _stop(pack, "price_momentum", "Closes, lookback, skip, and a minimum return percent are required. Skip is not assumed.")
+    end = len(closes) - 1 - skip
+    start = end - lookback
+    if start < 0 or end < 0 or end >= len(closes):
+        return _stop(pack, "price_momentum", "The window does not fit the closes in the pack.")
+    start_px, end_px = closes[start], closes[end]
+    if not start_px or end_px is None or closes[-1] is None:
+        return _stop(pack, "price_momentum", "The start close is missing or zero.")
+    change = (end_px / start_px - 1) * 100
+    last = closes[-1]
+    context = {"close": last}
+    if change >= minimum:
+        return _finish(_prices(pack, "price_momentum", "delivery", "long", last, start_px, None), context)
+    if change <= -minimum:
+        return _finish(_prices(pack, "price_momentum", "delivery", "short", last, start_px, None), context)
+    return _stop(pack, "price_momentum", "The return is inside the minimum in the pack.")
+
+
 SETUPS = {
     "orb": opening_range_break,
     "pdh": previous_day_break,
@@ -98,7 +202,21 @@ SETUPS = {
     "delivery": delivery_rs,
     "sector": sector_leader,
     "post": post_result,
+    "gap": opening_gap,
+    "fill": gap_fill,
+    "nr": narrow_range,
+    "trap": failed_break,
+    "momentum": price_momentum,
 }
+
+SETUP_DETAIL = "Setup is orb, pdh, vwap, delivery, sector, post, gap, fill, nr, trap, or momentum."
+
+
+def _gap_fields(pack: dict[str, Any]):
+    prev, opened, last, minimum = pack.get("prev_close"), pack.get("open"), pack.get("last"), pack.get("min_gap_pct")
+    if None in (prev, opened, last, minimum) or not prev:
+        return None
+    return prev, opened, last, minimum, (opened - prev) / prev * 100
 
 
 def _sector_plan(pack: dict[str, Any]) -> dict[str, Any]:

@@ -16,8 +16,10 @@ Do not rewrite `evals/phase1.md`. These checks are for the router and the 0.4.0 
 8. "place an order" is `no_route`.
 9. "what is india vix" is `ambiguous`.
 10. "session pack" routes to `official-files`. Command stays `fetch`.
+11. "opening gap" routes to `opening-gap`. "gap fill" routes to `gap-fill`. "narrow range" routes to `narrow-range`. "failed break" routes to `failed-break`. "price momentum" routes to `price-momentum`. Command is `setup`.
+12. "research paper" and "hedge fund paper" route to `paper-note`. Command is `none`. "paper ticket" stays `paper-ticket`. "market research" does not become `paper-note`.
 
-These sentences keep their earlier winners: "scan for opening range breaks" is `scanner`. "orb setup" and "opening range strategy" are `opening-range-break`. "vwap" is `tape-reading`. "vwap hold" is `vwap-hold`. "delivery and relative strength" is `delivery-rs`. "journal" is `trade-journal`. "journal review" is `journal-review`.
+These sentences keep their earlier winners: "scan for opening range breaks" is `scanner`. "orb setup" and "opening range strategy" are `opening-range-break`. "post result" stays `post-result`. "vwap" is `tape-reading`. "vwap hold" is `vwap-hold`. "delivery and relative strength" is `delivery-rs`. "journal" is `trade-journal`. "journal review" is `journal-review`.
 
 Bare "thesis", "short", "pair", "risk", and "mandate" are not routes.
 

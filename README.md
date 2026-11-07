@@ -51,6 +51,12 @@ Phases 0 through 6 are shipped. Open this repo in Claude Code and the skills in 
 | `book-risk` | The open book against the mandate. Does not resize |
 | `pair-note` | One name against another, or against its sector index. No estimated hedge |
 | `ic-note` | One page assembled from the skills above. The decision stays blank |
+| `opening-gap` | Continuation card when the open gaps and last is still beyond the open |
+| `gap-fill` | Card when price has come back to the previous close. A gap that is still open stays invalid |
+| `narrow-range` | Card when the latest bar is the unique shortest range in a lookback you supplied |
+| `failed-break` | Card when a break of the previous day has returned inside |
+| `price-momentum` | Delivery card from one symbol's own closes, with your lookback and skip |
+| `paper-note` | Public paper and hedge-fund links. No calculator. A foreign result is not an NSE or BSE signal |
 
 A US ticker, a crypto name, or an MCX commodity is refused. A name listed on both exchanges defaults to NSE EQ. Say BSE, pass `RELIANCE.BO`, or pass the 6-digit scrip code when you want the BSE listing.
 
@@ -260,6 +266,21 @@ The NSE equity, futures, and options transaction charges, and the SEBI turnover 
 
 NSE currency derivatives and NSE commodity derivatives stay out unless the scope is explicitly widened. MCX and NCDEX stay out.
 
+### Published setups
+
+**Shipped in 0.5.0.** Five more setup cards call the same trade plan. A failed trigger is `invalid` and is not sized. The numbers have to already be in the file. The lookback and the momentum skip are yours. Price momentum does not rank a universe.
+
+`paper-note` has no calculator. It points at public pages listed in `.claude/skills/paper-note/references.md`. It does not store a paper PDF or a trading book. A result from a US, bond, currency, or commodity sample is not an NSE or BSE signal. In this repo each skill is the agent. The Indian desk routes the question. There is no second agent runtime.
+
+| Skill | Job |
+| --- | --- |
+| `opening-gap` | The open versus the previous close, and last still beyond the open. Not the post-result card. |
+| `gap-fill` | Last back at the previous close. The invalidation is the open. |
+| `narrow-range` | The latest bar is the unique shortest high-low in the lookback you supplied. |
+| `failed-break` | The session left the previous day and last came back inside. A break that is still outside stays with `previous-day-break`. |
+| `price-momentum` | One symbol. Delivery horizon. Your lookback, your skip, your minimum return. |
+| `paper-note` | Titles and URLs only. Open `price-momentum` when the closes are already on disk. |
+
 ## Layout
 
 ```
@@ -281,7 +302,7 @@ $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 ```
 
-The suite covers the universe refusal, the Diwali expiry shift, Muhurat hours, the SAIL ban demo, the opening-range boundary at 09:30, unsourced SWOT and research notes, the Phase 2 session commands, the Phase 3 filing commands, the Phase 4 plan, size, gate, and journal, the Phase 5 scan, backtest, and paper ticket, the Phase 6 setup cards, morning chain, journal review, and official-file parser, the 0.4.0 book, mandate, session folder, and charge-sheet checks, and the presence of each skill. The official-file test uses a fixture or a URL that fails before any network call.
+The suite covers the universe refusal, the Diwali expiry shift, Muhurat hours, the SAIL ban demo, the opening-range boundary at 09:30, unsourced SWOT and research notes, the Phase 2 session commands, the Phase 3 filing commands, the Phase 4 plan, size, gate, and journal, the Phase 5 scan, backtest, and paper ticket, the Phase 6 setup cards, morning chain, journal review, and official-file parser, the 0.4.0 book, mandate, session folder, and charge-sheet checks, the 0.5.0 setup cards, and the presence of each skill. The official-file test uses a fixture or a URL that fails before any network call.
 
 ## Scope
 

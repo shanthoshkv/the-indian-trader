@@ -34,7 +34,7 @@ from indian_market.rotation import read_rotation
 from indian_market.scanner import scan_list
 from indian_market.session_pack import build_session_pack
 from indian_market.sizing import size_position
-from indian_market.strategies import SETUPS
+from indian_market.strategies import SETUP_DETAIL, SETUPS
 from indian_market.ticket import build_ticket
 from indian_market.surveillance import clear
 from indian_market.tape import read_tape
@@ -184,6 +184,11 @@ _SETUP_DEMO = {
     "delivery": "setup_delivery.json",
     "sector": "setup_sector.json",
     "post": "setup_post.json",
+    "gap": "setup_gap.json",
+    "fill": "setup_fill.json",
+    "nr": "setup_nr.json",
+    "trap": "setup_trap.json",
+    "momentum": "setup_momentum.json",
 }
 
 _FETCH_DEMO = {
@@ -202,7 +207,7 @@ def cmd_setup(args: argparse.Namespace) -> int:
             {
                 "ok": False,
                 "error": "bad_input",
-                "detail": "Setup is orb, pdh, vwap, delivery, sector, or post.",
+                "detail": SETUP_DETAIL,
             },
             1,
         )

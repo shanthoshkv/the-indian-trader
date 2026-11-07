@@ -1,0 +1,13 @@
+{
+  "symbol": "RELIANCE",
+  "exchange": "NSE",
+  "series": "EQ",
+  "session_date": "2026-11-06",
+  "as_of_ist": "2026-11-06T15:30:00+05:30",
+  "source": "fixture:momentum",
+  "closes": [100, 100, 100, 120, 120],
+  "lookback": 2,
+  "skip": 1,
+  "min_return_pct": 10,
+  "surveillance": {"clearance": "clear", "source": "fixture:surveillance", "session_date": "2026-11-06"}
+}

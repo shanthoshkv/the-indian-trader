@@ -6,6 +6,13 @@ The version line is the state of the skill pack. Phases that are not listed as s
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-07
+
+### Added
+
+- Setup cards for an opening gap, a gap fill, a narrow range, a failed break, and price momentum on one symbol. Each one reads numbers the user already put in a file. A failed trigger is `invalid`. The lookback and the momentum skip are not assumed. Price momentum does not rank a list
+- `paper-note` cites public paper and hedge-fund pages and has no calculator. A foreign result is not an NSE or BSE signal. The PDF and the trading books stay out of this repo
+
 ## [0.4.0] - 2026-11-07
 
 ### Added

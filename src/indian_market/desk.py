@@ -126,6 +126,13 @@ _RULES: tuple[tuple[str, str, int], ...] = (
     ("pair trade", "pair-note", 9),
     ("investment committee", "ic-note", 9),
     ("ic note", "ic-note", 9),
+    ("opening gap", "opening-gap", 9),
+    ("gap fill", "gap-fill", 9),
+    ("narrow range", "narrow-range", 9),
+    ("failed break", "failed-break", 9),
+    ("price momentum", "price-momentum", 9),
+    ("research paper", "paper-note", 9),
+    ("hedge fund paper", "paper-note", 9),
 )
 
 _COMMAND = {
@@ -158,6 +165,12 @@ _COMMAND = {
     "delivery-rs": "setup",
     "sector-leader": "setup",
     "post-result": "setup",
+    "opening-gap": "setup",
+    "gap-fill": "setup",
+    "narrow-range": "setup",
+    "failed-break": "setup",
+    "price-momentum": "setup",
+    "paper-note": "none",
     "morning-chain": "morning",
     "journal-review": "journal-review",
     "official-files": "fetch",

@@ -54,5 +54,11 @@ python -m indian_market.cli resolve RELIANCE
 | Book risk, portfolio risk | book-risk |
 | Pair note, pair trade | pair-note |
 | Investment committee, IC note | ic-note |
+| Opening gap | opening-gap |
+| Gap fill | gap-fill |
+| Narrow range | narrow-range |
+| Failed break | failed-break |
+| Price momentum | price-momentum |
+| Research paper, hedge fund paper | paper-note |
 
-`mandate`, `thesis-memo`, `short-case`, `pair-note`, and `ic-note` have no calculator. `book-risk` uses `book`. A limit, a case, or a hedge ratio the user did not supply stays blank. They do not end in a buy or a sell. `fetch` parses a file you have, or tries one public URL. A session folder uses `session-pack` and leaves a missing file blank. A failed download leaves the field blank. Do not fill it from memory. A command with no fixture leaves the field blank. Do not invent an order. A journal line, a scan row, or a ticket exists only when that command wrote it. BLOCK stops the chain. A backtest that ignores STT has no net. The exchange transaction charge is not inside that net. BSE equity cash uses `bse_txn_equity`. BSE futures and options stay blank. Stamp duty is quoted only when `buyer_state` is set.
+`mandate`, `thesis-memo`, `short-case`, `pair-note`, `ic-note`, and `paper-note` have no calculator. `book-risk` uses `book`. A limit, a case, or a hedge ratio the user did not supply stays blank. They do not end in a buy or a sell. `fetch` parses a file you have, or tries one public URL. A session folder uses `session-pack` and leaves a missing file blank. A failed download leaves the field blank. Do not fill it from memory. A command with no fixture leaves the field blank. Do not invent an order. A journal line, a scan row, or a ticket exists only when that command wrote it. BLOCK stops the chain. A backtest that ignores STT has no net. The exchange transaction charge is not inside that net. BSE equity cash uses `bse_txn_equity`. BSE futures and options stay blank. Stamp duty is quoted only when `buyer_state` is set.

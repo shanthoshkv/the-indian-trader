@@ -17,7 +17,7 @@ from indian_market.premarket import build_premarket
 from indian_market.records import done, source_ok
 from indian_market.scanner import scan_list
 from indian_market.sizing import size_position
-from indian_market.strategies import SETUPS
+from indian_market.strategies import SETUP_DETAIL, SETUPS
 from indian_market.surveillance import clear
 from indian_market.ticket import build_ticket
 
@@ -67,7 +67,7 @@ def run_morning(pack: dict[str, Any]) -> dict[str, Any]:
     runner = SETUPS.get(setup_name)
     setup_pack = dict(pack.get("setup_pack") or {})
     if runner is None:
-        items.append(missing(symbol=symbol, exchange=exchange, field="setup", source=source, detail="Setup is orb, pdh, vwap, delivery, sector, or post."))
+        items.append(missing(symbol=symbol, exchange=exchange, field="setup", source=source, detail=SETUP_DETAIL))
         return done(items, chain_status="incomplete")
     setup_pack.setdefault("source", source)
     setup_pack.setdefault("session_date", session)
