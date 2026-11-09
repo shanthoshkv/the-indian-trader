@@ -1,10 +1,6 @@
 ---
 name: paper-ticket
-description: >
-  Writes a manual NSE or BSE ticket a person can type into a broker, and
-  stores a human yes in the local journal. Use when the user asks for a
-  paper ticket or a manual ticket. No broker API and no live order.
-  NSE and BSE only.
+description: "Writes a manual ticket a person types into a broker and logs the human yes. Use for a paper or manual ticket. Never places an order."
 ---
 
 # Paper ticket

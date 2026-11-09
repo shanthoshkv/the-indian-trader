@@ -1,10 +1,6 @@
 ---
 name: risk-gate
-description: >
-  Returns PASS or BLOCK for one NSE or BSE plan against daily loss, planned
-  trades, reward to risk, results day, expiry day, ban, circuit, and stale
-  data. Use when the user asks for a risk gate. BLOCK stops the chain.
-  NSE and BSE only.
+description: "Returns PASS or BLOCK for one plan: daily loss, R, results day, expiry day, ban, circuit, stale data. Use for a risk gate. BLOCK stops the chain."
 ---
 
 # Risk gate

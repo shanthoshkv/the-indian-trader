@@ -1,9 +1,6 @@
 ---
 name: sector-rotation
-description: >
-  Compares NSE and BSE sector indexes with Nifty or Sensex over 5, 20, and
-  60 sessions. Use when the user asks which sector is leading or lagging the
-  benchmark, or for sector rotation. NSE and BSE only.
+description: "Compares sector indices with Nifty or Sensex over 5, 20, 60 sessions. Use for which sector leads or lags."
 ---
 
 # Sector rotation

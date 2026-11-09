@@ -1,10 +1,6 @@
 ---
 name: morning-chain
-description: >
-  Runs one NSE or BSE morning chain from a pack already on disk: optional
-  premarket, surveillance, a named-list scan, one setup card, size, and the
-  risk gate. Use when the user asks for the morning chain. A BLOCK writes
-  no ticket. NSE and BSE only.
+description: "Runs the morning chain from a pack on disk: premarket, surveillance, scan, setup card, size, risk gate. Use for the morning chain."
 ---
 
 # Morning chain
@@ -53,3 +49,7 @@ Missing: one line for each item with ok false.
 ```
 
 `chain_status` `gate_pass` means the gate passed and no ticket was requested. BLOCK means stop. Do not draft a ticket the command did not return. A name outside the watchlist, when `use_watchlist` is true, is a missing `scan_hit`.
+
+## Save for the session
+
+`morning --fixture PACK --save today\YYYY-MM-DD\morning.json` writes the same output to disk. Later skills that day read that file instead of rerunning the chain. `today/` is git-ignored.

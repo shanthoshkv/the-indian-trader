@@ -1,9 +1,6 @@
 ---
 name: corporate-actions
-description: >
-  Lists dividend, split, bonus, rights, buyback, OFS, board meeting, and
-  ex-date rows from exchange announcements for one NSE or BSE symbol. Use
-  when the user asks about a corporate action or an ex-date. NSE and BSE only.
+description: "Lists dividend, split, bonus, rights, buyback, OFS, and ex-dates for one symbol. Use for corporate actions or ex-dates."
 ---
 
 # Corporate actions

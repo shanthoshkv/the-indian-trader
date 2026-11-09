@@ -1,10 +1,6 @@
 ---
 name: trade-plan
-description: >
-  Turns a surveillance result and a tape or levels result already on disk
-  into an NSE or BSE plan: horizon, side, entry, invalidation, target, and
-  R multiple. Use when the user asks for a trade plan or to plan the trade.
-  NSE and BSE only.
+description: "Turns surveillance plus tape or levels into a plan: side, entry, invalidation, target, R multiple. Use for a trade plan."
 ---
 
 # Trade plan

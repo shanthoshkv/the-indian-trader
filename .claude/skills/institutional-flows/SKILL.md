@@ -1,10 +1,6 @@
 ---
 name: institutional-flows
-description: >
-  Reads FII and DII cash, participant-wise F&O open interest, and bulk or
-  block deals for one completed session. Use when the user asks about FII,
-  DII, FPI, participant open interest, or a bulk or block deal on NSE or BSE.
-  NSE and BSE only.
+description: "Reads FII/DII cash, participant F&O open interest, bulk and block deals for one session. Use for FII, DII, FPI, or deal questions."
 ---
 
 # Institutional flows

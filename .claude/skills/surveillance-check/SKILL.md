@@ -1,10 +1,6 @@
 ---
 name: surveillance-check
-description: >
-  Checks an NSE or BSE symbol for series, price band, ASM, GSM, ESM,
-  trade-for-trade, and F&O ban. Use before a trade idea or a tape read,
-  and when the user asks if a stock is in ban, in ASM, or trade-for-trade.
-  NSE and BSE only.
+description: "Checks series, price band, ASM, GSM, ESM, trade-for-trade, F&O ban, SME, IPO listing day. Use before any trade idea or when asked about ban or ASM."
 ---
 
 # Surveillance check
@@ -35,3 +31,5 @@ Use `--segment fo` when the user is asking about futures or options. `--demo` ru
 | blocked | Fresh F&O is stopped. Say that cash may still trade |
 
 Quote `session_date`, `source`, and `freshness`. If the user has no facts file, say the check was not run. Do not declare the name clean from memory.
+
+A pack with `listing_day: true` adds the IPO listing-day flag: special pre-open call auction, normal trading from 10:00 IST. Take the band from the listing circular.

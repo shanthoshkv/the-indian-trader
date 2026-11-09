@@ -19,6 +19,8 @@ def clear(facts: dict[str, Any], *, segment: str = "cash") -> dict[str, Any]:
         flags.append(f"Series {series} trades for trade. Intraday square-off is not available.")
     if series in {"SM", "ST", "SZ"}:
         flags.append(f"Series {series} is an SME listing. Liquidity is usually thin.")
+    if facts.get("listing_day"):
+        flags.append("IPO listing day. Special pre-open call auction; normal trading starts 10:00 IST. Take the band from the listing circular.")
     if series == "BZ":
         flags.append("Series BZ. Confirm the surveillance stage before sizing a trade.")
     for key, label in (("asm_stage", "ASM"), ("gsm_stage", "GSM")):

@@ -1,11 +1,6 @@
 ---
 name: premarket-brief
-description: >
-  Builds the NSE and BSE morning brief from the previous close, FII and DII
-  cash, India VIX, overnight announcements, and this week's Nifty and Sensex
-  expiries. Includes a pre-open print only after 09:00 IST. Use when the user
-  asks for a premarket brief, the morning setup, or GIFT Nifty before the
-  open. NSE and BSE only.
+description: "Builds the morning brief: previous close, FII/DII, India VIX, GIFT Nifty, overnight news, this week's expiries. Use for premarket or morning brief."
 ---
 
 # Premarket brief

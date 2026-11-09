@@ -1,9 +1,6 @@
 ---
 name: market-breadth
-description: >
-  Scores NSE or BSE advance and decline, new highs and lows, and whether a
-  few index names carry the move. Use when the user asks about breadth,
-  advances, declines, new highs, or market internals. NSE and BSE only.
+description: "Scores advances/declines, new highs/lows, and index concentration. Use for breadth or market internals."
 ---
 
 # Market breadth

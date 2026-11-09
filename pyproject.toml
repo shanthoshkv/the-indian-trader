@@ -1,9 +1,12 @@
 [project]
 name = "indian-market"
-version = "0.5.0"
+version = "0.6.0"
 description = "NSE and BSE evidence tools for the Indian trader skill pack"
 requires-python = ">=3.11"
 readme = "README.md"
+
+[project.scripts]
+indian-market = "indian_market.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

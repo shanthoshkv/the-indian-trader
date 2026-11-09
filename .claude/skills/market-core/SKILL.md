@@ -1,11 +1,6 @@
 ---
 name: market-core
-description: >
-  Answers the NSE and BSE session clock, holiday and Muhurat sessions,
-  Nifty and Sensex expiry, tick-size rule, and the evidence format.
-  Use when the user asks about Indian market timings, pre-open, Muhurat,
-  expiry day, lot size, tick size, STT, or which exchange a symbol is on.
-  NSE and BSE only.
+description: "Answers NSE/BSE timings, holidays, Muhurat, expiry days, lot/tick size, STT, SEBI F&O rules, and which exchange lists a symbol."
 ---
 
 # Market core
@@ -47,3 +42,5 @@ Add `--exchange BSE` when the user names BSE. Add `--at 2026-11-06T10:00:00` to 
 - Expiry: [references/expiry.md](references/expiry.md)
 - Charges: [references/costs.md](references/costs.md)
 - Evidence object: [references/evidence.md](references/evidence.md)
+
+For SEBI F&O rule questions (contract size, single weekly expiry, ELM, upfront premium, position-limit monitoring), read `references/fo-rules.md`.

@@ -1,10 +1,6 @@
 ---
 name: tape-reading
-description: >
-  Reads the Indian session tape: opening range, VWAP, previous day high
-  and low, delivery, and futures open interest. Use when the user asks to
-  read the tape, ticks, VWAP, opening range, or intraday flow on NSE or BSE.
-  Names the data mode. NSE and BSE only.
+description: "Reads the session tape: opening range, VWAP, previous-day high/low, delivery, futures OI. Use to read the tape or intraday flow."
 ---
 
 # Tape reading

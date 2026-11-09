@@ -1,10 +1,6 @@
 ---
 name: fundamentals
-description: >
-  Reads quarterly and annual lines, ratios, promoter pledge, and
-  shareholding for one NSE or BSE company. Uses the Indian fiscal year,
-  April to March. Use when the user asks for results numbers, pledge,
-  holding, ROE, or the price to earnings from a filing. NSE and BSE only.
+description: "Reads results lines, ratios, promoter pledge, shareholding on the April–March fiscal year. Use for results numbers, pledge, ROE, or P/E."
 ---
 
 # Fundamentals

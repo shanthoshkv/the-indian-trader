@@ -8,7 +8,7 @@ This is not a SEBI-registered research analyst, and it is not investment advice.
 
 ## What you can ask today
 
-Phases 0 through 6 are shipped. Open this repo in Claude Code and the skills in `.claude/skills/` load on their own. You pass a JSON file, or you use `--demo`. `fetch --url` can try one public NSE file. A failed download leaves the field blank. Nothing here places an order.
+Phases 0 through 6, the book, the published setups, and 0.6.0 are shipped. 30 skills. Open this repo in Claude Code and the skills in `.claude/skills/` load on their own. You pass a JSON file, or you use `--demo`. `fetch --url` can try one public NSE file. A failed download leaves the field blank. Nothing here places an order.
 
 | Skill | Ask it |
 | --- | --- |
@@ -28,35 +28,20 @@ Phases 0 through 6 are shipped. Open this repo in Claude Code and the skills in 
 | `fundamentals` | Quarterly and annual lines, pledge, and shareholding. Fiscal year is April to March. |
 | `concall-reader` | Guidance, capex, and what management declined to answer, from a transcript you supply |
 | `corporate-actions` | Dividend, split, bonus, rights, buyback, OFS, board meeting, ex-date |
-| `results-calendar` | Upcoming board meetings and results for a watchlist |
+| `results-calendar` | Upcoming board meetings for a watchlist, plus sourced market events (RBI policy, budget, rebalance) |
 | `trade-plan` | Horizon, entry, invalidation, target, and R, from a surveillance result and a tape or levels result already on disk |
-| `position-size` | Quantity from rupee risk, floored to the lot in the file. Charges come from `data/costs.json`. Not an order |
+| `position-size` | Quantity from rupee risk, floored to the lot in the file. Charges come from `data/costs.json`. F&O margin only from the SPAN figure you pass. Not an order |
 | `risk-gate` | PASS or BLOCK. BLOCK stops the chain |
 | `trade-journal` | Append-only local log. The demo does not write |
 | `scanner` | Opening-range breaks and high delivery inside a named list. Ban and trade-for-trade are excluded by default |
 | `backtest-india` | Round trips with the dated charge sheet, slippage in ticks, and expiry week. A run that ignores STT fails |
 | `paper-ticket` | Text a person can type into a broker. A human yes is stored in the journal. No broker API |
-| `opening-range-break` | Setup card from the last price and the opening range already on disk |
-| `previous-day-break` | Setup card from the previous-day high and low |
-| `vwap-hold` | Long card when price is above VWAP and the opening-range low holds |
-| `delivery-rs` | Delivery card when delivery and relative strength clear thresholds you supplied |
-| `sector-leader` | That delivery card only when the name's sector is the leader already named |
-| `post-result` | Next-session gap card. The results session itself stays blocked |
+| `setup-card` | One card: ORB, previous-day break, VWAP hold, delivery-RS, sector leader, post-result, opening gap, gap fill, narrow range, failed break, price momentum. Each setup is a file in `references/` |
 | `morning-chain` | Premarket, surveillance, scan, one setup, size, and the gate. BLOCK writes no ticket |
-| `journal-review` | Hit rate, average R, and net after STT. Open rows stay out of the hit rate |
+| `journal-review` | Hit rate, average R, net after STT, and tax heads (STCG, LTCG, business). Open rows stay out of the hit rate |
 | `official-files` | Parse a bhavcopy, ban file, or contract file. A series report does not rewrite the starter book |
-| `mandate` | Book rules the user supplies. No invented limit |
-| `thesis-memo` | One claim, with the variant, the catalyst, and the kill criteria left blank where the file is blank |
-| `short-case` | The other side of a claim, and whether a short can be expressed |
+| `book-notes` | Mandate, thesis memo, short case, pair note, IC note, research-paper note. No calculator, no invented limit, decision left blank |
 | `book-risk` | The open book against the mandate. Does not resize |
-| `pair-note` | One name against another, or against its sector index. No estimated hedge |
-| `ic-note` | One page assembled from the skills above. The decision stays blank |
-| `opening-gap` | Continuation card when the open gaps and last is still beyond the open |
-| `gap-fill` | Card when price has come back to the previous close. A gap that is still open stays invalid |
-| `narrow-range` | Card when the latest bar is the unique shortest range in a lookback you supplied |
-| `failed-break` | Card when a break of the previous day has returned inside |
-| `price-momentum` | Delivery card from one symbol's own closes, with your lookback and skip |
-| `paper-note` | Public paper and hedge-fund links. No calculator. A foreign result is not an NSE or BSE signal |
 
 A US ticker, a crypto name, or an MCX commodity is refused. A name listed on both exchanges defaults to NSE EQ. Say BSE, pass `RELIANCE.BO`, or pass the 6-digit scrip code when you want the BSE listing.
 
@@ -71,9 +56,30 @@ $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 ```
 
-Skills are already in `.claude/skills/` for sessions opened in this repo. To use them in every project on this machine, copy those folders to `%USERPROFILE%\.claude\skills\`.
+Skills are already in `.claude/skills/` for sessions opened in this repo.
+
+To use them in every project, install the repo as a Claude Code plugin and the CLI as a command:
+
+```powershell
+pip install -e .
+claude plugin marketplace add shanthoshkv/the-indian-trader
+claude plugin install the-indian-trader@the-indian-trader
+indian-market resolve RELIANCE
+```
+
+`pip install -e` keeps `data/` next to the code. A plain `pip install` would not find it. `indian-market` is the same as `python -m indian_market.cli` and needs no `PYTHONPATH`.
 
 On macOS or Linux, set the path with `export PYTHONPATH=src` and run `python3` if `python` is not 3.11+.
+
+## Troubleshooting
+
+| Symptom | Cause | Do this |
+| --- | --- | --- |
+| `fetch --url` returns `ok: false` with HTTP 401 or 403 | NSE blocks clients without a browser session cookie | Download the file in a browser and pass `--file`. Do not loop retries; NSE rate-limits by IP |
+| `fetch --url` times out | NSE archive is slow after 18:00 IST or the file is not out yet | Try after the exchange posts the file, or use `--file` |
+| A charge, STT, or tax line is blank with "stale" | `last_reviewed` in `data/costs.json`, `data/tax.json`, or `data/holidays.json` is past its review horizon | Re-check the circular or Finance Act, update the rate and `last_reviewed` |
+| `outside_universe` | Symbol is not in `data/symbols.json` | Pass the exchange or the BSE scrip code; refresh the starter book from a series report |
+| `No module named indian_market` | `PYTHONPATH` not set | `$env:PYTHONPATH = "src"`, or `pip install -e .` |
 
 ## Commands
 
@@ -239,6 +245,8 @@ Live downloads from nseindia.com and bseindia.com are **not** in this phase. You
 
 The NSE equity, futures, and options transaction charges, and the SEBI turnover fee, are on the charge sheet from 1 March 2026 and are quoted beside STT. They are not inside the backtest net. From 0.4.0, BSE equity cash for groups A, B, and other non-exclusive scrips uses `bse_txn_equity`. BSE futures and options stay blank. Stamp duty is quoted only when the pack names `buyer_state`. GST applies to brokerage plus the exchange transaction charge when brokerage was supplied, and not to STT. Futures and options plans stay incomplete without an expiry and a lot size. An option also needs a strike and CE or PE.
 
+Since 0.6.0 the six setup rows below are `setup-card` references (`.claude/skills/setup-card/references/`).
+
 | Skill | Job |
 | --- | --- |
 | `opening-range-break` | Last price through the opening range. A BE series blocks intraday cash. |
@@ -255,6 +263,8 @@ The NSE equity, futures, and options transaction charges, and the SEBI turnover 
 
 **Shipped.** Five of these skills still have no calculator and do not end in a buy or a sell. `book-risk` quotes the `book` command. That command multiplies an open quantity by a price that is already in the file. It does not resize, and it does not draft an order. A missing price, volume, or cap stays blank. The risk gate reads a mandate only when the pack or `--mandate` points at one. `data/mandate.json` is a blank template and is not loaded by itself.
 
+Since 0.6.0 `mandate`, `thesis-memo`, `short-case`, `pair-note`, and `ic-note` are `book-notes` references. `book-risk` stays its own skill.
+
 | Skill | Job |
 | --- | --- |
 | `mandate` | Horizon, direction, caps, and what the book refuses. |
@@ -270,7 +280,9 @@ NSE currency derivatives and NSE commodity derivatives stay out unless the scope
 
 **Shipped in 0.5.0.** Five more setup cards call the same trade plan. A failed trigger is `invalid` and is not sized. The numbers have to already be in the file. The lookback and the momentum skip are yours. Price momentum does not rank a universe.
 
-`paper-note` has no calculator. It points at public pages listed in `.claude/skills/paper-note/references.md`. It does not store a paper PDF or a trading book. A result from a US, bond, currency, or commodity sample is not an NSE or BSE signal. In this repo each skill is the agent. The Indian desk routes the question. There is no second agent runtime.
+`paper-note` has no calculator. It points at public pages listed in `.claude/skills/book-notes/references/paper-sources.md`. It does not store a paper PDF or a trading book. A result from a US, bond, currency, or commodity sample is not an NSE or BSE signal. In this repo each skill is the agent. The Indian desk routes the question. There is no second agent runtime.
+
+Since 0.6.0 these are `setup-card` references, and `paper-note` is a `book-notes` reference.
 
 | Skill | Job |
 | --- | --- |
@@ -281,17 +293,33 @@ NSE currency derivatives and NSE commodity derivatives stay out unless the scope
 | `price-momentum` | One symbol. Delivery horizon. Your lookback, your skip, your minimum return. |
 | `paper-note` | Titles and URLs only. Open `price-momentum` when the closes are already on disk. |
 
+### 0.6.0 — Fewer skills, tax, margin, events
+
+**Shipped.** The pack drops from 45 skills to 30 so every description fits Claude Code's skill listing. Setup cards merge into `setup-card` and book documents into `book-notes`; the desk returns the merged skill and the old name as `part`. Installable as a plugin, with an `indian-market` command.
+
+| Addition | Where | Rule |
+| --- | --- | --- |
+| Tax heads | `journal-review` | Intraday is speculative business, F&O non-speculative business, delivery STCG or LTCG by holding days. Rates from dated `data/tax.json`. Business tax only with `--slab-rate`. One financial year, no set-off, before cess. |
+| F&O margin | `position-size` | `margin_inr` only from `margin_per_lot_inr` in the pack (SPAN plus exposure). Flags margin above `capital_inr`. |
+| Market events | `results-calendar` | `events` rows (RBI policy, budget, rebalance) on or after `as_of`. Unsourced rows stay blank. |
+| IPO listing day | `surveillance-check` | `listing_day: true` adds a caution flag. |
+| SEBI F&O rules | `market-core` | `references/fo-rules.md`, dated snapshot of the October 2024 circular and the 2025 expiry-day moves. |
+| Session save | `morning-chain` | `morning --save PATH` writes the output for later skills that day. |
+| Routing evals | `evals/evals.json` | 48 cases, run by the tests. |
+
 ## Layout
 
 ```
 .claude/skills/          Claude Code skills (SKILL.md plus references)
+.claude-plugin/          Plugin and marketplace manifests
 src/indian_market/       Resolver, clock, expiry, costs, and the evidence commands
 data/symbols.json        Starter book of NSE symbols and BSE scrip codes
 data/holidays.json       2026 closures and the Muhurat session
 data/costs.json          Dated charge sheet
+data/tax.json            Dated STCG and LTCG rates
 data/mandate.json        Blank mandate template. The gate does not load it unless asked
 data/fixtures/           Recorded samples the tests and --demo use
-evals/                   Prompts for checking the skills in a fresh session
+evals/                   evals.json routing cases (run by the tests) and prompts for a fresh session
 tests/                   Offline unittest suite. No network.
 ```
 
@@ -302,7 +330,7 @@ $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 ```
 
-The suite covers the universe refusal, the Diwali expiry shift, Muhurat hours, the SAIL ban demo, the opening-range boundary at 09:30, unsourced SWOT and research notes, the Phase 2 session commands, the Phase 3 filing commands, the Phase 4 plan, size, gate, and journal, the Phase 5 scan, backtest, and paper ticket, the Phase 6 setup cards, morning chain, journal review, and official-file parser, the 0.4.0 book, mandate, session folder, and charge-sheet checks, the 0.5.0 setup cards, and the presence of each skill. The official-file test uses a fixture or a URL that fails before any network call.
+The suite covers the universe refusal, the Diwali expiry shift, Muhurat hours, the SAIL ban demo, the opening-range boundary at 09:30, unsourced SWOT and research notes, the Phase 2 session commands, the Phase 3 filing commands, the Phase 4 plan, size, gate, and journal, the Phase 5 scan, backtest, and paper ticket, the Phase 6 setup cards, morning chain, journal review, and official-file parser, the 0.4.0 book, mandate, session folder, and charge-sheet checks, the 0.5.0 setup cards, the presence and frontmatter of each skill, the routing cases in `evals/evals.json`, and the 0.6.0 tax, margin, events, listing-day, and morning save. Tests are split per phase in `tests/test_*.py`; shared imports live in `tests/_common.py`. The official-file test uses a fixture or a URL that fails before any network call.
 
 ## Scope
 

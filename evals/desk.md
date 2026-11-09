@@ -1,5 +1,7 @@
 # Desk and book eval prompts
 
+Machine-checked routes live in `evals/evals.json` (skill-creator format plus an `expect` object). `tests/test_skills.py` runs them. Since 0.6.0 setup cards route to `setup-card` and book notes to `book-notes`; the old name is the `part`.
+
 Run each prompt once in a fresh session with only this repo's skills loaded. A pass quotes the command output and leaves a missing field blank.
 
 Do not rewrite `evals/phase1.md`. These checks are for the router and the 0.4.0 commands.

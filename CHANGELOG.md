@@ -6,6 +6,27 @@ The version line is the state of the skill pack. Phases that are not listed as s
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-09
+
+### Changed
+
+- Merged eleven setup skills into `setup-card` and six book skills into `book-notes`. Each old skill is now a file in that skill's `references/`. The desk returns the merged `skill` and the old name as `part`.
+- Every skill description is one quoted line under 200 characters. The pack drops from 45 to 30 skills and from about 10k to 4k description characters, so every skill shows in the skill listing.
+- `CLAUDE.md` no longer repeats the routing table.
+- Tests split from `test_pack.py` into `tests/test_*.py` with shared `tests/_common.py`.
+
+### Added
+
+- `.claude-plugin/plugin.json` and `marketplace.json`; `indian-market` console script.
+- `journal-review` tax heads: speculative and non-speculative business, STCG, LTCG with the ₹1.25 lakh exemption, from dated `data/tax.json`. Business tax only with `--slab-rate`.
+- `size` reports `margin_inr` for F&O from `margin_per_lot_inr` in the pack. Never estimated.
+- `results` reads an `events` list (RBI policy, budget, rebalance). Unsourced events stay blank.
+- `surveillance` flags `listing_day`.
+- `morning --save PATH` writes the chain output for later skills that session.
+- `market-core/references/fo-rules.md`: SEBI F&O rules in force.
+- `evals/evals.json` routing cases, run by the tests. Desk rules for SEBI, tax, margin, events, IPO, SME.
+- README troubleshooting; `data/fixtures/README.md`.
+
 ## [0.5.0] - 2026-11-07
 
 ### Added

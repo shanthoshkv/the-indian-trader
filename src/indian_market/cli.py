@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import redirect_stdout
+import io
 import json
 import sys
 from datetime import date, datetime
@@ -173,7 +175,7 @@ def cmd_journal_review(args: argparse.Namespace) -> int:
             },
             2,
         )
-    payload = review_journal(path, as_of=args.as_of)
+    payload = review_journal(path, as_of=args.as_of, slab_rate=args.slab_rate)
     return _print(payload, 0 if payload.get("ok") else 2)
 
 
@@ -215,7 +217,16 @@ def cmd_setup(args: argparse.Namespace) -> int:
 
 
 def cmd_morning(args: argparse.Namespace) -> int:
-    return _run_pack(args, "morning.json", run_morning, resolve_symbol=False)
+    if not args.save:
+        return _run_pack(args, "morning.json", run_morning, resolve_symbol=False)
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        code = _run_pack(args, "morning.json", run_morning, resolve_symbol=False)
+    target = Path(args.save)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(buffer.getvalue(), encoding="utf-8")
+    sys.stdout.write(buffer.getvalue())
+    return code
 
 
 def cmd_fetch(args: argparse.Namespace) -> int:
@@ -423,6 +434,7 @@ def main(argv: list[str] | None = None) -> int:
     journal_review.add_argument("--path")
     journal_review.add_argument("--demo", action="store_true")
     journal_review.add_argument("--as-of", dest="as_of")
+    journal_review.add_argument("--slab-rate", dest="slab_rate", type=float, help="Business income slab, e.g. 0.3. Blank without it.")
     journal_review.set_defaults(func=cmd_journal_review)
 
     setup_cmd = sub.add_parser("setup")
@@ -434,6 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     morning_cmd = sub.add_parser("morning")
     morning_cmd.add_argument("--fixture")
     morning_cmd.add_argument("--demo", action="store_true")
+    morning_cmd.add_argument("--save", help="Also write the output here, e.g. today/2026-11-09/morning.json, for later skills to read.")
     morning_cmd.set_defaults(func=cmd_morning)
 
     fetch_cmd = sub.add_parser("fetch")

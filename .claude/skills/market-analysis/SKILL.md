@@ -1,10 +1,6 @@
 ---
 name: market-analysis
-description: >
-  Reads price, delivery, relative strength, and futures open interest for
-  one NSE or BSE symbol from an evidence file. Use when the user asks how
-  a stock or index is set up, about delivery, buildup, or relative strength
-  versus Nifty or Sensex. NSE and BSE only.
+description: "Reads price, delivery %, relative strength vs Nifty/Sensex, and futures OI buildup for one symbol. Use for how a stock is set up."
 ---
 
 # Market analysis

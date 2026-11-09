@@ -1,10 +1,6 @@
 ---
 name: scanner
-description: >
-  Finds opening-range breaks and high-delivery names inside a named NSE or
-  BSE list. Use when the user asks to scan a list or for a scanner. Banned
-  and trade-for-trade names are excluded unless the pack says otherwise.
-  NSE and BSE only.
+description: "Scans a named list for opening-range breaks and high-delivery names, excluding banned and trade-for-trade names. Use to scan a list."
 ---
 
 # Scanner

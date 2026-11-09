@@ -1,0 +1,497 @@
+{
+  "skill_name": "indian-desk",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "trading mandate",
+      "expected_output": "Routes to book-notes (mandate), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "mandate",
+        "command": "none"
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "investment thesis",
+      "expected_output": "Routes to book-notes (thesis-memo), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "thesis-memo",
+        "command": "none"
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "short case",
+      "expected_output": "Routes to book-notes (short-case), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "short-case",
+        "command": "none"
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "book risk",
+      "expected_output": "Routes to book-risk, command book.",
+      "files": [],
+      "expect": {
+        "skill": "book-risk",
+        "command": "book"
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "pair trade",
+      "expected_output": "Routes to book-notes (pair-note), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "pair-note",
+        "command": "none"
+      }
+    },
+    {
+      "id": 6,
+      "prompt": "investment committee",
+      "expected_output": "Routes to book-notes (ic-note), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "ic-note",
+        "command": "none"
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "risk gate",
+      "expected_output": "Routes to risk-gate, command gate.",
+      "files": [],
+      "expect": {
+        "skill": "risk-gate",
+        "command": "gate"
+      }
+    },
+    {
+      "id": 8,
+      "prompt": "place an order",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 9,
+      "prompt": "what is india vix",
+      "expected_output": "Returns ambiguous; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "ambiguous"
+      }
+    },
+    {
+      "id": 10,
+      "prompt": "session pack",
+      "expected_output": "Routes to official-files, command fetch.",
+      "files": [],
+      "expect": {
+        "skill": "official-files",
+        "command": "fetch"
+      }
+    },
+    {
+      "id": 11,
+      "prompt": "opening gap",
+      "expected_output": "Routes to setup-card (opening-gap), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "opening-gap",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 12,
+      "prompt": "gap fill",
+      "expected_output": "Routes to setup-card (gap-fill), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "gap-fill",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 13,
+      "prompt": "narrow range",
+      "expected_output": "Routes to setup-card (narrow-range), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "narrow-range",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 14,
+      "prompt": "failed break",
+      "expected_output": "Routes to setup-card (failed-break), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "failed-break",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 15,
+      "prompt": "price momentum",
+      "expected_output": "Routes to setup-card (price-momentum), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "price-momentum",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 16,
+      "prompt": "research paper",
+      "expected_output": "Routes to book-notes (paper-note), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "paper-note",
+        "command": "none"
+      }
+    },
+    {
+      "id": 17,
+      "prompt": "hedge fund paper",
+      "expected_output": "Routes to book-notes (paper-note), command none.",
+      "files": [],
+      "expect": {
+        "skill": "book-notes",
+        "part": "paper-note",
+        "command": "none"
+      }
+    },
+    {
+      "id": 18,
+      "prompt": "paper ticket",
+      "expected_output": "Routes to paper-ticket, command ticket.",
+      "files": [],
+      "expect": {
+        "skill": "paper-ticket",
+        "command": "ticket"
+      }
+    },
+    {
+      "id": 19,
+      "prompt": "scan for opening range breaks",
+      "expected_output": "Routes to scanner, command scan.",
+      "files": [],
+      "expect": {
+        "skill": "scanner",
+        "command": "scan"
+      }
+    },
+    {
+      "id": 20,
+      "prompt": "orb setup",
+      "expected_output": "Routes to setup-card (opening-range-break), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "opening-range-break",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 21,
+      "prompt": "opening range strategy",
+      "expected_output": "Routes to setup-card (opening-range-break), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "opening-range-break",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 22,
+      "prompt": "post result",
+      "expected_output": "Routes to setup-card (post-result), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "post-result",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 23,
+      "prompt": "vwap on reliance",
+      "expected_output": "Routes to tape-reading, command tape.",
+      "files": [],
+      "expect": {
+        "skill": "tape-reading",
+        "command": "tape"
+      }
+    },
+    {
+      "id": 24,
+      "prompt": "vwap hold",
+      "expected_output": "Routes to setup-card (vwap-hold), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "vwap-hold",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 25,
+      "prompt": "delivery and relative strength",
+      "expected_output": "Routes to setup-card (delivery-rs), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "delivery-rs",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 26,
+      "prompt": "journal",
+      "expected_output": "Routes to trade-journal, command journal-show.",
+      "files": [],
+      "expect": {
+        "skill": "trade-journal",
+        "command": "journal-show"
+      }
+    },
+    {
+      "id": 27,
+      "prompt": "journal review",
+      "expected_output": "Routes to journal-review, command journal-review.",
+      "files": [],
+      "expect": {
+        "skill": "journal-review",
+        "command": "journal-review"
+      }
+    },
+    {
+      "id": 28,
+      "prompt": "read the tape on RELIANCE",
+      "expected_output": "Routes to tape-reading, command tape.",
+      "files": [],
+      "expect": {
+        "skill": "tape-reading",
+        "command": "tape"
+      }
+    },
+    {
+      "id": 29,
+      "prompt": "fii dii cash yesterday",
+      "expected_output": "Routes to institutional-flows, command flows.",
+      "files": [],
+      "expect": {
+        "skill": "institutional-flows",
+        "command": "flows"
+      }
+    },
+    {
+      "id": 30,
+      "prompt": "put call ratio on nifty",
+      "expected_output": "Routes to options-positioning, command options.",
+      "files": [],
+      "expect": {
+        "skill": "options-positioning",
+        "command": "options"
+      }
+    },
+    {
+      "id": 31,
+      "prompt": "position size for delivery",
+      "expected_output": "Routes to position-size, command size.",
+      "files": [],
+      "expect": {
+        "skill": "position-size",
+        "command": "size"
+      }
+    },
+    {
+      "id": 32,
+      "prompt": "backtest with stt",
+      "expected_output": "Routes to backtest-india, command backtest.",
+      "files": [],
+      "expect": {
+        "skill": "backtest-india",
+        "command": "backtest"
+      }
+    },
+    {
+      "id": 33,
+      "prompt": "parse the bhav copy",
+      "expected_output": "Routes to official-files, command fetch.",
+      "files": [],
+      "expect": {
+        "skill": "official-files",
+        "command": "fetch"
+      }
+    },
+    {
+      "id": 34,
+      "prompt": "morning chain",
+      "expected_output": "Routes to morning-chain, command morning.",
+      "files": [],
+      "expect": {
+        "skill": "morning-chain",
+        "command": "morning"
+      }
+    },
+    {
+      "id": 35,
+      "prompt": "sector leader",
+      "expected_output": "Routes to setup-card (sector-leader), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "sector-leader",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 36,
+      "prompt": "previous day break",
+      "expected_output": "Routes to setup-card (previous-day-break), command setup.",
+      "files": [],
+      "expect": {
+        "skill": "setup-card",
+        "part": "previous-day-break",
+        "command": "setup"
+      }
+    },
+    {
+      "id": 37,
+      "prompt": "hello there",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 38,
+      "prompt": "thesis",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 39,
+      "prompt": "short",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 40,
+      "prompt": "pair",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 41,
+      "prompt": "mandate",
+      "expected_output": "Returns no_route; no skill is run.",
+      "files": [],
+      "expect": {
+        "error": "no_route"
+      }
+    },
+    {
+      "id": 42,
+      "prompt": "sebi f&o contract size",
+      "expected_output": "Routes to market-core, command resolve.",
+      "files": [],
+      "expect": {
+        "skill": "market-core",
+        "command": "resolve"
+      }
+    },
+    {
+      "id": 43,
+      "prompt": "results calendar for my watchlist",
+      "expected_output": "Routes to results-calendar, command results.",
+      "files": [],
+      "expect": {
+        "skill": "results-calendar",
+        "command": "results"
+      }
+    },
+    {
+      "id": 44,
+      "prompt": "tax on my trading journal",
+      "expected_output": "Routes to journal-review, command journal-review.",
+      "files": [],
+      "expect": {
+        "skill": "journal-review",
+        "command": "journal-review"
+      }
+    },
+    {
+      "id": 45,
+      "prompt": "span margin for nifty futures",
+      "expected_output": "Routes to position-size, command size.",
+      "files": [],
+      "expect": {
+        "skill": "position-size",
+        "command": "size"
+      }
+    },
+    {
+      "id": 46,
+      "prompt": "ltcg on my delivery trades",
+      "expected_output": "Routes to journal-review, command journal-review.",
+      "files": [],
+      "expect": {
+        "skill": "journal-review",
+        "command": "journal-review"
+      }
+    },
+    {
+      "id": 47,
+      "prompt": "rbi policy date",
+      "expected_output": "Routes to results-calendar, command results.",
+      "files": [],
+      "expect": {
+        "skill": "results-calendar",
+        "command": "results"
+      }
+    },
+    {
+      "id": 48,
+      "prompt": "ipo listing day for a new stock",
+      "expected_output": "Routes to surveillance-check, command surveillance.",
+      "files": [],
+      "expect": {
+        "skill": "surveillance-check",
+        "command": "surveillance"
+      }
+    }
+  ]
+}

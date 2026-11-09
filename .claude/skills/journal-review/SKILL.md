@@ -1,9 +1,6 @@
 ---
 name: journal-review
-description: >
-  Reviews a local NSE or BSE journal for hit rate, average realized R, and
-  net after STT by setup. Use when the user asks for a journal review. Open
-  rows stay out of the hit rate. The demo does not write. NSE and BSE only.
+description: "Reviews the trade journal: hit rate, average R, net after STT, tax heads (STCG/LTCG/business). Use for journal review or trading P&L tax."
 ---
 
 # Journal review
@@ -39,3 +36,7 @@ Missing: one line for each item with ok false.
 ```
 
 Quote `hit_rate`, `avg_r`, `net_after_stt_inr`, `net_after_charges_inr`, `horizon_hit_rate`, `expiry_week_hit_rate`, and `open_risk_inr`. Open rows are excluded from the hit rate and counted in open risk. `net_after_stt_inr` is gross minus STT. `net_after_charges_inr` also subtracts the exchange transaction charge, and GST or stamp only when that row supplied brokerage or a buyer state. If any closed row has no exchange rate, the full-cost field stays blank and the STT net remains. A row the command marks missing stays blank.
+
+## Tax heads
+
+The review splits closed net after STT into tax heads: `speculative_business` (intraday cash), `non_speculative_business` (F&O), `stcg_equity`, and `ltcg_equity` (delivery held over 365 days). STCG and LTCG tax use `data/tax.json`. Business income needs `--slab-rate 0.3` style input; without it the tax line is blank. One financial year, no set-off, before cess and surcharge. Not tax advice.

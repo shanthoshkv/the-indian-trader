@@ -132,6 +132,21 @@ _RULES: tuple[tuple[str, str, int], ...] = (
     ("failed break", "failed-break", 9),
     ("price momentum", "price-momentum", 9),
     ("research paper", "paper-note", 9),
+    ("sebi", "market-core", 6),
+    ("contract size", "market-core", 7),
+    ("elm", "market-core", 5),
+    ("upfront premium", "market-core", 7),
+    ("tax", "journal-review", 7),
+    ("stcg", "journal-review", 8),
+    ("ltcg", "journal-review", 8),
+    ("margin", "position-size", 6),
+    ("span", "position-size", 6),
+    ("rbi policy", "results-calendar", 8),
+    ("event calendar", "results-calendar", 8),
+    ("budget", "results-calendar", 5),
+    ("ipo", "surveillance-check", 6),
+    ("listing day", "surveillance-check", 8),
+    ("sme", "surveillance-check", 5),
     ("hedge fund paper", "paper-note", 9),
 )
 
@@ -183,6 +198,13 @@ _COMMAND = {
 }
 
 
+# Reference files inside the merged skills keep their old names as the part.
+_MERGED = {
+    **{name: "setup-card" for name in ("opening-range-break", "previous-day-break", "vwap-hold", "delivery-rs", "sector-leader", "post-result", "opening-gap", "gap-fill", "narrow-range", "failed-break", "price-momentum")},
+    **{name: "book-notes" for name in ("mandate", "thesis-memo", "short-case", "pair-note", "ic-note", "paper-note")},
+}
+
+
 def _hit(text: str, phrase: str) -> bool:
     if " " in phrase or "-" in phrase:
         return phrase in text
@@ -218,8 +240,9 @@ def route_request(text: str) -> dict:
             "candidates": winners,
             "detail": "More than one skill matches. Ask which job, then run that skill.",
         }
-    skill = winners[0]
-    command = _COMMAND[skill]
+    part = winners[0]
+    command = _COMMAND[part]
+    skill = _MERGED.get(part, part)
     if command == "none":
         detail = "Open that skill and follow it. It has no calculator. This router does not compute the figure."
     else:
@@ -227,6 +250,7 @@ def route_request(text: str) -> dict:
     return {
         "ok": True,
         "skill": skill,
+        "part": part if skill != part else None,
         "command": command,
         "detail": detail,
     }

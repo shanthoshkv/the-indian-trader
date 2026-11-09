@@ -1,10 +1,6 @@
 ---
 name: official-files
-description: >
-  Parses an NSE or BSE file the user already has, including a session folder,
-  and can try one public URL. Use when the user asks for a bhav copy, an
-  official file, a session pack, or a series report. A failed download stays
-  blank. NSE and BSE only.
+description: "Parses NSE/BSE bhav copy, ban, contract, delivery files or a session folder; tries one public URL. Use for official files or a session pack."
 ---
 
 # Official files

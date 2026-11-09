@@ -1,10 +1,6 @@
 ---
 name: market-research
-description: >
-  Writes a sourced brief on one NSE or BSE company or index from filings
-  and announcements. Use when the user asks what a listed Indian company
-  does, what changed this quarter, who owns it, about a pledge, a concall,
-  or listed peers. NSE and BSE only.
+description: "Writes a sourced brief on one Indian listed company or index from filings. Use for what a company does, what changed, owners, or peers."
 ---
 
 # Market research

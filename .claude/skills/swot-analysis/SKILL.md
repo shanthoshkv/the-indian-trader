@@ -1,9 +1,6 @@
 ---
 name: swot-analysis
-description: >
-  Builds an auditable SWOT for one NSE or BSE listed company from cited
-  filings. Use when the user asks for a SWOT, strengths and weaknesses,
-  or the risks of an Indian listed company. NSE and BSE only.
+description: "Builds an auditable SWOT for one Indian listed company from cited filings. Use for SWOT, strengths, weaknesses, or risks."
 ---
 
 # SWOT analysis

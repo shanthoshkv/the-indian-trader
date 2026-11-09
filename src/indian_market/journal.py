@@ -12,6 +12,7 @@ from indian_market.costs import charge_rate, stamp_rate
 from indian_market.evidence import evidence, missing
 from indian_market.expiry import next_expiry
 from indian_market.records import as_date, as_ist, done, source_ok
+from indian_market.tax import tax_lines
 from indian_market.universe import resolve
 
 _CLOSED = {"target_hit", "stopped", "scratched"}
@@ -172,7 +173,7 @@ def open_risk_inr(path: Path) -> float:
     return total
 
 
-def review_journal(path: Path, as_of: str | None = None) -> dict[str, Any]:
+def review_journal(path: Path, as_of: str | None = None, slab_rate: float | None = None) -> dict[str, Any]:
     """Hit rate, average realized R, and net after STT. Open rows stay out of the hit rate."""
     rows = reconstruct(read_events(path))
     items: list[dict[str, Any]] = []
@@ -223,6 +224,7 @@ def review_journal(path: Path, as_of: str | None = None) -> dict[str, Any]:
     net_ok = True
     full_ok = True
     counted = 0
+    taxed: list[tuple[dict[str, Any], float]] = []
     _slices(items, closed, source, as_of)
     for setup, members in groups.items():
         _group(items, setup, members, source, as_of)
@@ -235,6 +237,7 @@ def review_journal(path: Path, as_of: str | None = None) -> dict[str, Any]:
             continue
         counted += 1
         total_net += scored["net"]
+        taxed.append((row, scored["net"]))
         if scored["charges_ok"]:
             total_full += scored["full"]
         else:
@@ -288,6 +291,8 @@ def review_journal(path: Path, as_of: str | None = None) -> dict[str, Any]:
         )
     else:
         items.append(missing(symbol="NSE", exchange="NSE", field="net_after_charges_inr", source=source, detail="A closed row has no exchange transaction rate, or a supplied brokerage or buyer state could not be priced."))
+    if taxed:
+        items.extend(tax_lines(taxed, as_of, slab_rate))
     items.append(
         evidence(
             symbol="NSE",

@@ -1,9 +1,6 @@
 ---
 name: backtest-india
-description: >
-  Replays NSE or BSE round trips with STT from the dated charge sheet,
-  slippage in ticks, and an expiry-week flag. Use when the user asks for a
-  backtest. A run that ignores STT fails. NSE and BSE only.
+description: "Backtests NSE/BSE round trips net of STT, slippage in ticks, with an expiry-week flag. Use for any backtest request."
 ---
 
 # Backtest

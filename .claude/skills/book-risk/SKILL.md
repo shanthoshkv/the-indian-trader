@@ -1,9 +1,6 @@
 ---
 name: book-risk
-description: >
-  Reads the open NSE or BSE book against the user's mandate: concentration,
-  open planned risk, overlap, and liquidity. Use when the user asks for book
-  risk or portfolio risk. Does not resize a position. NSE and BSE only.
+description: "Reads the open book against the mandate: concentration, open risk, overlap, liquidity. Use for book or portfolio risk."
 ---
 
 # Book risk

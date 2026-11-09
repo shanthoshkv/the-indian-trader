@@ -1,10 +1,6 @@
 ---
 name: levels-plan
-description: >
-  Computes the previous-day high and low, the weekly high and low, VWAP,
-  the central pivot range, and the opening range for one NSE or BSE symbol.
-  Use when the user asks for levels, the pivot, CPR, or the day's range.
-  NSE and BSE only.
+description: "Computes previous-day and weekly high/low, VWAP, CPR pivot, and opening range for one symbol. Use for levels, pivot, or CPR."
 ---
 
 # Levels

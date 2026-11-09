@@ -1,7 +1,10 @@
 {
   "as_of": "2026-11-06",
   "source": "fixture:nse-announcements",
-  "watchlist": ["RELIANCE", "TCS"],
+  "watchlist": [
+    "RELIANCE",
+    "TCS"
+  ],
   "meetings": [
     {
       "symbol": "RELIANCE",
@@ -26,6 +29,20 @@
       "meeting_date": "2026-11-12",
       "session_date": "2026-11-01",
       "source": "fixture:nse-board-infy"
+    }
+  ],
+  "events": [
+    {
+      "name": "RBI monetary policy decision",
+      "kind": "policy",
+      "date": "2026-12-04",
+      "source": "fixture:rbi-mpc"
+    },
+    {
+      "name": "Index rebalance effective",
+      "kind": "rebalance",
+      "date": "2026-12-19",
+      "source": ""
     }
   ]
 }

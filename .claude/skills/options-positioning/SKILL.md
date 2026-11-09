@@ -1,11 +1,6 @@
 ---
 name: options-positioning
-description: >
-  Reads the nearest listed expiry, put-call ratio, open-interest change near
-  spot, India VIX, days to expiry, lot size, and freeze quantity from a
-  contract file. Use when the user asks about the option chain, PCR, or
-  positioning on an NSE or BSE index or stock. No strategy recommendation.
-  NSE and BSE only.
+description: "Reads nearest expiry, PCR, OI change near spot, India VIX, lot and freeze qty from a contract file. Use for option chain or PCR."
 ---
 
 # Options positioning

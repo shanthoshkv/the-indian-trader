@@ -1,10 +1,6 @@
 ---
 name: concall-reader
-description: >
-  Pulls guidance, capex, and what management declined to answer from a
-  transcript the research note already located. Use when the user asks
-  about a concall, a transcript, guidance, or capex comments on an NSE or
-  BSE company. NSE and BSE only.
+description: "Pulls guidance, capex, and declined questions from an earnings-call transcript. Use for concall, transcript, or guidance questions."
 ---
 
 # Concall reader

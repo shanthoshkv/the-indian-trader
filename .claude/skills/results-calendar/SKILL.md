@@ -1,9 +1,6 @@
 ---
 name: results-calendar
-description: >
-  Lists upcoming board meetings and results for a watchlist from exchange
-  announcements. Use when the user asks when a company reports, or for the
-  results calendar of named NSE or BSE symbols. NSE and BSE only.
+description: "Lists upcoming results meetings for a watchlist plus market events (RBI policy, budget, rebalance). Use for results or event calendar."
 ---
 
 # Results calendar
@@ -57,3 +54,7 @@ Missing: one line for each watchlist symbol with no upcoming row.
 ```
 
 The purpose text is the announcement's purpose. Do not upgrade a board meeting into "results" unless the row says so.
+
+## Market events
+
+An `events` list in the pack (`name`, `kind`, `date`, `source`) adds RBI policy, budget, index rebalance, or other dated events on or after `as_of` as `market_event` rows. An event without a source is blank. Do not fill a date from memory.

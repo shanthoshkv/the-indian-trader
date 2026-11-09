@@ -1,0 +1,7 @@
+{
+  "last_reviewed": "2026-11-09",
+  "review_horizon_days": 180,
+  "note": "Listed equity with STT paid. Confirm against the Finance Act in force before filing. Business income is taxed at the user's slab, which this file does not hold.",
+  "stcg_equity": {"rate": 0.20, "effective_from": "2024-07-23", "source": "Section 111A, Finance (No. 2) Act 2024"},
+  "ltcg_equity": {"rate": 0.125, "exemption_inr": 125000, "holding_days_over": 365, "effective_from": "2024-07-23", "source": "Section 112A, Finance (No. 2) Act 2024"}
+}

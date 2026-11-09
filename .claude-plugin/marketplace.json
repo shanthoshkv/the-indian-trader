@@ -1,0 +1,7 @@
+{
+  "name": "the-indian-trader",
+  "owner": {"name": "Shanthosh KV"},
+  "plugins": [
+    {"name": "the-indian-trader", "source": "./", "description": "NSE and BSE desk skills with a Python evidence CLI."}
+  ]
+}

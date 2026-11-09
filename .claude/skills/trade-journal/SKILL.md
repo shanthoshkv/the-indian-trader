@@ -1,9 +1,6 @@
 ---
 name: trade-journal
-description: >
-  Reads and appends a local NSE or BSE trade journal: IST time, setup, planned
-  risk, and a later outcome. Use when the user asks for the trade journal.
-  The demo does not write. NSE and BSE only.
+description: "Reads and appends the local trade journal: IST time, setup, planned risk, outcome. Use for the trade journal."
 ---
 
 # Trade journal

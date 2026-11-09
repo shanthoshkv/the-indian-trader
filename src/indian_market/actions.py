@@ -131,4 +131,12 @@ def read_results(pack: dict[str, Any]) -> dict[str, Any]:
                 detail="No board meeting on or after the as-of date was in the announcement file.",
             )
         )
+    for row in pack.get("events") or []:
+        when, row_source = row.get("date"), row.get("source") or ""
+        if not when or as_date(when) < as_date(as_of):
+            continue
+        if not source_ok(row_source):
+            items.append(missing(symbol="NSE", exchange="NSE", field="market_event", source=row_source or source, detail=f"{row.get('name')} has no usable source."))
+            continue
+        items.append(evidence(symbol="NSE", exchange="NSE", field="market_event", value=when, unit="date", session_date=None, as_of_ist=pack.get("as_of_ist"), source=row_source, freshness=freshness_for(row_source, "filing"), detail=f"{row.get('kind') or 'event'}: {row.get('name')}"))
     return done(items, as_of=as_of)

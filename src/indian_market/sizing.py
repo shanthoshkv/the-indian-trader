@@ -81,6 +81,8 @@ def size_position(pack: dict[str, Any]) -> dict[str, Any]:
             **{**common, "source": source, "freshness": "fixture" if source.startswith("fixture:") else "previous_session"},
         )
     )
+    if horizon in {"futures", "options"}:
+        _margin(items, common, pack, quantity, lot, symbol, exchange, series)
     _charges(items, common, horizon, entry, quantity, on, pack.get("brokerage_inr"), symbol, exchange, series, source, pack.get("buyer_state"))
     return done(items, symbol=symbol, exchange=exchange, series=series)
 
@@ -165,3 +167,17 @@ def _turnover_charge(items, common, item_id, field, notional, on, symbol, exchan
     amount = round(notional * found["rate"] * 2, 2)
     items.append(evidence(field=field, value=amount, unit="INR", detail="Both sides, both estimated at the entry price. Not deducted from quantity.", **common))
     return amount
+
+
+def _margin(items, common, pack, quantity, lot, symbol, exchange, series) -> None:
+    """SPAN plus exposure per lot from the clearing file the user supplied. Never estimated."""
+    per_lot = pack.get("margin_per_lot_inr")
+    if per_lot is None:
+        items.append(missing(symbol=symbol, exchange=exchange, series=series, field="margin_inr", source=pack.get("source") or "unspecified", detail="No margin_per_lot_inr from the SPAN file. Margin was not estimated."))
+        return
+    margin = round(quantity / lot * float(per_lot), 2)
+    detail = "SPAN plus exposure per lot times lots. Option buyers pay premium instead."
+    capital = pack.get("capital_inr")
+    if capital is not None and margin > capital:
+        detail += f" Exceeds capital_inr {capital}."
+    items.append(evidence(field="margin_inr", value=margin, unit="INR", detail=detail, **{**common, "source": pack.get("margin_source") or common["source"]}))
