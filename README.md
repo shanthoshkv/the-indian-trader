@@ -1,5 +1,15 @@
 # The Indian Trader
 
+Claude Code skills for NSE and BSE research. Every number comes with a source and a session date. Analysis only, no orders.
+
+![demo](docs/demo.gif)
+
+```bash
+git clone https://github.com/shanthoshkv/the-indian-trader && cd the-indian-trader && pip install -e .
+```
+
+Needs Python 3.11 or newer. Then run `indian-market resolve RELIANCE`. See [Install](#install) for the Claude Code plugin.
+
 Claude Code skills for people who trade **only on the NSE and the BSE**.
 
 The pack is a research desk, not a broker and not a tip service. Every price, delivery figure, and open-interest label has to come from a command in this repo, with a source and a session date. If the command has no figure, the note leaves the field blank. Nothing here places an order.

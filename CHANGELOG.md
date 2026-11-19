@@ -6,6 +6,11 @@ The version line is the state of the skill pack. Phases that are not listed as s
 
 ## [Unreleased]
 
+### Added
+
+- Demo GIF and one-line install at the top of the README.
+- `CONTRIBUTING.md`, issue templates, and a GitHub Actions workflow that runs the unit tests and checks the plugin manifests.
+
 ## [0.6.0] - 2026-11-09
 
 ### Changed
